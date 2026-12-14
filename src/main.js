@@ -52,6 +52,8 @@ Actions are the rest of the tool name, in kebab-case or as separate words:
   coregrc tprm dashboard
   coregrc consent list-websites
   coregrc consent list-cookies '{"websiteId":"..."}'
+  coregrc consent create-banner '{"name":"Main banner"}'
+  coregrc consent assign-banner '{"websiteId":"...","bannerId":"..."}'
   coregrc policy get policy '{"id":"..."}'
   coregrc policy delete policy '{"id":"...","confirm":true}'
   coregrc rights list-requests
