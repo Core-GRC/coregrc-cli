@@ -121,6 +121,15 @@ describe("module subcommands", () => {
       toolNameFromModuleCommand("consent", ["list-websites"]),
       { name: "consent_list_websites", jsonArgs: undefined }
     );
+    // Cookie consent set-up commands, hyphenated or as separate words, with nested JSON.
+    assert.deepEqual(
+      toolNameFromModuleCommand("consent", ["create-banner", '{"name":"Main","content":{"en":{"title":"Hi"}}}']),
+      { name: "consent_create_banner", jsonArgs: '{"name":"Main","content":{"en":{"title":"Hi"}}}' }
+    );
+    assert.deepEqual(
+      toolNameFromModuleCommand("consent", ["create", "rule", "region", '{"ruleId":"r1"}']),
+      { name: "consent_create_rule_region", jsonArgs: '{"ruleId":"r1"}' }
+    );
     assert.deepEqual(
       toolNameFromModuleCommand("policy", ["get", "policy", '{"id":"p1"}']),
       { name: "policy_get_policy", jsonArgs: '{"id":"p1"}' }

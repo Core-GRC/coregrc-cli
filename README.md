@@ -93,6 +93,43 @@ coregrc tprm get-record-history '{"recordType":"incident","recordId":"<id>"}'
 
 Tag lists replace what is there. List tools take one tag filter per call: `tag`, `csfCategory`, `gaiRisk` or `trustworthinessCharacteristic`.
 
+### Cookie consent
+
+Set up a website's cookie banner and take it live. A new banner starts with the app's defaults, so send only what differs:
+
+```bash
+coregrc consent create-banner '{"name":"Main banner","colors":{"primary":"#0f766e"},"content":{"en":{"title":"We value your privacy"}}}'
+coregrc consent get-banner '{"id":"<banner-id>"}'
+coregrc consent update-banner '{"id":"<banner-id>","content":{"fr":{"title":"Nous respectons votre vie privée"}}}'
+coregrc consent assign-banner '{"websiteId":"<website-id>","bannerId":"<banner-id>"}'
+coregrc consent preview-publish '{"websiteId":"<website-id>"}'
+coregrc consent publish-website '{"websiteId":"<website-id>","expectedDraftHash":"<draftHash>","confirm":true}'
+```
+
+`update-banner` changes only the fields and languages you send. Banner, category, cookie and rule changes are drafts until the website is published.
+
+To show different banners by location, use a geographic rule with a region for each place, then assign the rule instead of a banner:
+
+```bash
+coregrc consent create-rule '{"name":"Europe and California"}'
+coregrc consent create-rule-region '{"ruleId":"<rule-id>","bannerId":"<banner-id>","targets":{"blocs":["EU"]}}'
+coregrc consent create-rule-region '{"ruleId":"<rule-id>","bannerId":"<us-banner-id>","targets":{"subdivisions":["US-CA"]},"categoryConsentModes":[{"category":"analytics","consentMode":"opt-out"}]}'
+coregrc consent assign-rule '{"websiteId":"<website-id>","ruleId":"<rule-id>"}'
+```
+
+Cookies, categories, groups and settings:
+
+```bash
+coregrc consent import-cookies @cookies.json          # add or update; "dryRun": true previews
+coregrc consent update-cookies '{"ids":["<id-1>","<id-2>"],"category":"analytics","vendor":"Google Analytics"}'
+coregrc consent export-cookies
+coregrc consent create-category '{"name":"Social media","description":"Share buttons and embedded posts"}'
+coregrc consent create-group '{"name":"Shops","websiteIds":["<website-id-1>","<website-id-2>"]}'
+coregrc consent update-settings '{"retentionMonths":12}'
+```
+
+Deleting a banner, cookie, category, rule, region, group or website needs `"confirm": true`. A banner or rule that a website still uses can't be deleted, and deleting a website removes its banner from the live site.
+
 ### Bulk tools
 
 Tools with `bulk` in the name work on a list of records in one command, such as `tprm bulk-create-entities`, `tprm bulk-update-entities`, `tprm bulk-update-risks` and `tprm bulk-archive-entities`. Run `coregrc tools | grep bulk` to see them all.
